@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Taoshifur | Portfolio</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #080808;
+    color: white;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    background: #101010;
+    border-bottom: 1px solid #252525;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #e63946;
+}
+
+nav button {
+    background: none;
+    border: none;
+    color: #aaa;
+    font-size: 16px;
+    margin-left: 30px;
+    cursor: pointer;
+    padding: 8px;
+    transition: 0.3s;
+}
+
+nav button:hover,
+nav button.active {
+    color: white;
+    border-bottom: 2px solid #e63946;
+}
+
+/* PAGE SYSTEM */
+
+.page {
+    display: none;
+    animation: fade 0.5s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HOME */
+
+.home {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 70px 12%;
+    gap: 40px;
+}
+
+.home-content {
+    max-width: 600px;
+}
+
+.small-title {
+    color: #e63946;
+    letter-spacing: 4px;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.home h1 {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.home h1 span {
+    color: #e63946;
+}
+
+.home h2 {
+    font-size: 25px;
+    color: #ccc;
+    margin-bottom: 20px;
+}
+
+.home p {
+    color: #999;
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 13px 30px;
+    background: #e63946;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: white;
+    color: black;
+    transform: translateY(-4px);
+}
+
+/* PROFILE */
+
+.profile-card {
+    width: 300px;
+    height: 350px;
+    border: 1px solid #333;
+    border-top: 4px solid #e63946;
+    border-radius: 12px;
+    background: #151515;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 30px rgba(230,57,70,0.1);
+}
+
+.profile-circle {
+    width: 140px;
+    height: 140px;
+    background: #252525;
+    border: 3px solid #e63946;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 65px;
+    font-weight: bold;
+    color: #e63946;
+    margin-bottom: 25px;
+}
+
+.profile-card h2 {
+    color: white;
+}
+
+.profile-card p {
+    color: #999;
+    margin-top: 10px;
+}
+
+/* ABOUT PAGE */
+
+.about {
+    padding: 65px 10%;
+    min-height: 85vh;
+}
+
+.section-title {
+    font-size: 35px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.section-title span {
+    color: #e63946;
+}
+
+.subtitle {
+    text-align: center;
+    color: #888;
+    margin-bottom: 45px;
+}
+
+.about-intro {
+    background: #141414;
+    padding: 30px;
+    border-left: 4px solid #e63946;
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+
+.about-intro h2 {
+    color: #e63946;
+    margin-bottom: 15px;
+}
+
+.about-intro p {
+    color: #aaa;
+    line-height: 1.9;
+}
+
+/* GRID */
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: #141414;
+    border: 1px solid #292929;
+    border-top: 3px solid #e63946;
+    padding: 30px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: #e63946;
+}
+
+.card h2 {
+    font-size: 21px;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.card h3 {
+    color: #e63946;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #aaa;
+    line-height: 1.8;
+}
+
+/* SKILLS */
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.skills span {
+    background: #242424;
+    padding: 12px 18px;
+    border-radius: 5px;
+    border: 1px solid #333;
+    color: #ddd;
+    transition: 0.3s;
+}
+
+.skills span:hover {
+    background: #e63946;
+    color: white;
+}
+
+/* PROJECTS */
+
+.project {
+    padding: 12px 0;
+    border-bottom: 1px solid #333;
+}
+
+.project:last-child {
+    border-bottom: none;
+}
+
+/* CONTACT */
+
+.contact {
+    text-align: center;
+    padding: 60px 20px;
+    margin-top: 50px;
+    border-top: 1px solid #292929;
+}
+
+.contact h2 {
+    margin-bottom: 20px;
+}
+
+.contact p {
+    color: #999;
+    margin: 12px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #111;
+    color: #777;
+    border-top: 1px solid #292929;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav button {
+        margin: 5px;
+        font-size: 14px;
+    }
+
+    .home {
+        flex-direction: column;
+        text-align: center;
+        padding: 60px 7%;
+    }
+
+    .home h1 {
+        font-size: 45px;
+    }
+
+    .profile-card {
+        width: 260px;
+        height: 300px;
+    }
+
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .about {
+        padding: 50px 7%;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+
+    <div class="logo">TAOSHIFUR.</div>
+
+    <nav>
+        <button class="active" onclick="showPage('home', this)">
+            Home
+        </button>
+
+        <button onclick="showPage('about', this)">
+            About Me
+        </button>
+    </nav>
+
+</header>
+
+
+<!-- HOME PAGE -->
+
+<div class="page active" id="home">
+
+<section class="home">
+
+    <div class="home-content">
+
+        <p class="small-title">WELCOME TO MY PORTFOLIO</p>
+
+        <h1>I'm <span>Taoshifur</span></h1>
+
+        <h2>Student & Future Developer</h2>
+
+        <p>
+            Hello! I am Taoshifur, a student of
+            International Islamic University Chittagong.
+
+            I am interested in programming, technology
+            and web development.
+
+            I love learning new things and building
+            creative projects.
+        </p>
+
+        <button class="btn"
+        onclick="showPage('about',
+        document.querySelectorAll('nav button')[1])">
+
+            Explore About Me
+
+        </button>
+
+    </div>
+
+
+    <div class="profile-card">
+
+        <div class="profile-circle">T</div>
+
+        <h2>Taoshifur</h2>
+
+        <p>IIUC Student</p>
+
+        <p>Future Developer</p>
+
+    </div>
+
+</section>
+
+</div>
+
+
+<!-- ABOUT PAGE -->
+
+<div class="page" id="about">
+
+<section class="about">
+
+    <h1 class="section-title">
+        ABOUT <span>ME</span>
+    </h1>
+
+    <p class="subtitle">
+        Get to know more about me and my journey.
+    </p>
+
+
+    <!-- INTRODUCTION -->
+
+    <div class="about-intro">
+
+        <h2>Who Am I?</h2>
+
+        <p>
+            My name is Taoshifur. I am currently studying
+            at International Islamic University Chittagong
+            (IIUC).
+
+            I have an interest in computer programming
+            and web development.
+
+            My goal is to improve my technical skills
+            and become a professional developer.
+        </p>
+
+    </div>
+
+
+    <div class="container">
+
+        <!-- EDUCATION -->
+
+        <div class="card">
+
+            <h2>EDUCATION</h2>
+
+            <h3>International Islamic University Chittagong</h3>
+
+            <p>University: IIUC</p>
+
+            <p>Status: Undergraduate Student</p>
+
+            <p>Field: Computer Science & Engineering</p>
+
+        </div>
+
+
+        <!-- SKILLS -->
+
+        <div class="card">
+
+            <h2>SKILLS & TECHNOLOGIES</h2>
+
+            <div class="skills">
+
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>Java</span>
+                <span>JavaScript</span>
+                <span>VS Code</span>
+                <span>GitHub</span>
+
+            </div>
+
+        </div>
+
+
+        <!-- TOOLS -->
+
+        <div class="card">
+
+            <h2>TOOLS I USE</h2>
+
+            <h3>Development Tools</h3>
+
+            <p>Visual Studio Code</p>
+            <p>Git & GitHub</p>
+            <p>Web Browser</p>
+            <p>Live Server</p>
+
+        </div>
+
+
+        <!-- PROJECTS -->
+
+        <div class="card">
+
+            <h2>PROJECTS & INTERESTS</h2>
+
+            <div class="project">
+
+                <h3>Personal Portfolio</h3>
+
+                <p>
+                    A personal website built using
+                    HTML, CSS and JavaScript.
+                </p>
+
+            </div>
+
+            <div class="project">
+
+                <h3>Java Programming</h3>
+
+                <p>
+                    Practicing Java programming
+                    and Object Oriented Programming.
+                </p>
+
+            </div>
+
+            <div class="project">
+
+                <h3>Web Development</h3>
+
+                <p>
+                    Learning modern website design
+                    and development.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CONTACT -->
+
+    <div class="contact">
+
+        <h2>CONTACT <span style="color:#e63946">ME</span></h2>
+
+        <p>Email: your-email@example.com</p>
+
+        <p>Location: Bangladesh</p>
+
+        <button class="btn"
+        onclick="alert('Thank you for visiting Taoshifur Portfolio!')">
+
+            Say Hello
+
+        </button>
+
+    </div>
+
+</section>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © 2026 Taoshifur | Personal Portfolio
+    </p>
+
+    <p>Designed with HTML, CSS & JavaScript</p>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+function showPage(pageName, clickedButton) {
+
+    let pages = document.querySelectorAll('.page');
+
+    pages.forEach(function(page) {
+        page.classList.remove('active');
+    });
+
+    document.getElementById(pageName)
+    .classList.add('active');
+
+    let buttons = document.querySelectorAll('nav button');
+
+    buttons.forEach(function(button) {
+        button.classList.remove('active');
+    });
+
+    if (clickedButton) {
+        clickedButton.classList.add('active');
+    }
+
+    window.scrollTo(0, 0);
+
+}
+
+</script>
+
+</body>
+</html>
